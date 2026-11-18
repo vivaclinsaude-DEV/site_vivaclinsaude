@@ -16,3 +16,102 @@
 body {
   font-family: var(--font-body);
 }
+
+/* ---------- Laser Day (promoção temporária) ---------- */
+
+/* Título com brilho que percorre o texto */
+.laser-text {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-brand-dark) 0%,
+    var(--color-brand-dark) 38%,
+    #e0825a 50%,
+    var(--color-brand-dark) 62%,
+    var(--color-brand-dark) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: laser-text-shine 4.5s ease-in-out infinite;
+}
+
+/* Item do menu: pílula rosé com glow pulsante e reflexo deslizante */
+.laser-pill {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #fde3d5, #f0997b);
+  color: var(--color-brand-dark);
+  animation: laser-glow 2.6s ease-in-out infinite;
+}
+.laser-pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  animation: laser-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.laser-twinkle {
+  animation: laser-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes laser-text-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes laser-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px 0 rgba(240, 153, 123, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(255, 190, 160, 0.9);
+  }
+}
+
+@keyframes laser-sweep {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(330%) skewX(-20deg);
+  }
+}
+
+@keyframes laser-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25) rotate(15deg);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laser-text,
+  .laser-pill,
+  .laser-pill::after,
+  .laser-twinkle {
+    animation: none;
+  }
+}

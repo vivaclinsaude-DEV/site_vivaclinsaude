@@ -2,16 +2,54 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Sparkles, X } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { LASER_DAY } from "@/lib/promo";
 
-const NAV_LINKS = [
+interface NavLink {
+  label: string;
+  href: string;
+  /** Item promocional: renderizado como pílula brilhante. */
+  highlight?: boolean;
+}
+
+const NAV_LINKS: NavLink[] = [
   { label: "Início", href: "/" },
   { label: "Especialidades", href: "/#areas-de-atuacao" },
+  ...(LASER_DAY.enabled
+    ? [
+        {
+          label: LASER_DAY.navLabel,
+          href: `/#${LASER_DAY.anchorId}`,
+          highlight: true,
+        },
+      ]
+    : []),
   { label: "Sobre Nós", href: "/#sobre" },
   { label: "Consultório", href: "/#consultorio" },
   { label: "Contato", href: "/#footer" },
 ];
+
+function LaserDayNavLink({
+  link,
+  className = "px-4 py-2.5 text-sm",
+  onClick,
+}: {
+  link: NavLink;
+  className?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <a
+      href={link.href}
+      onClick={onClick}
+      className={`laser-pill inline-flex items-center gap-1.5 rounded-full font-body font-semibold whitespace-nowrap ${className}`}
+    >
+      <Sparkles className="laser-twinkle h-3.5 w-3.5" />
+      {link.label}
+    </a>
+  );
+}
 
 interface HeaderProps {
   /** Páginas sem foto de fundo no topo (ex: páginas de especialidade) devem passar `false`. */
@@ -58,7 +96,14 @@ export default function Header({ transparentAtTop = true }: HeaderProps) {
         <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
           {isScrolled ? (
             <nav className="flex items-center gap-6">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.map((link) =>
+                link.highlight ? (
+                  <LaserDayNavLink
+                    key={link.href}
+                    link={link}
+                    className="px-4 py-1.5 text-sm"
+                  />
+                ) : (
                 <a
                   key={link.href}
                   href={link.href}
@@ -66,11 +111,15 @@ export default function Header({ transparentAtTop = true }: HeaderProps) {
                 >
                   {link.label}
                 </a>
-              ))}
+                ),
+              )}
             </nav>
           ) : (
             <nav className="flex items-center gap-1 rounded-full bg-white/10 p-1.5 ring-1 ring-white/20 backdrop-blur-md">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.map((link) =>
+                link.highlight ? (
+                  <LaserDayNavLink key={link.href} link={link} />
+                ) : (
                 <a
                   key={link.href}
                   href={link.href}
@@ -78,7 +127,8 @@ export default function Header({ transparentAtTop = true }: HeaderProps) {
                 >
                   {link.label}
                 </a>
-              ))}
+                ),
+              )}
             </nav>
           )}
         </div>
@@ -116,16 +166,25 @@ export default function Header({ transparentAtTop = true }: HeaderProps) {
 
       {isMenuOpen && (
         <nav className="flex flex-col gap-4 bg-bg-neutral px-6 py-6 md:hidden">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="font-body text-brand-dark"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.highlight ? (
+              <LaserDayNavLink
+                key={link.href}
+                link={link}
+                className="w-fit px-4 py-2 text-sm"
+                onClick={() => setIsMenuOpen(false)}
+              />
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="font-body text-brand-dark"
+              >
+                {link.label}
+              </a>
+            ),
+          )}
         </nav>
       )}
     </header>
