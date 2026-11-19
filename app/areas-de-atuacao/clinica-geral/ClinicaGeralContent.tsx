@@ -216,7 +216,7 @@ export default function ClinicaGeralContent() {
                     Dra. Danielle Costa
                   </span>
                   <span className="mt-0.5 block font-body text-xs font-medium tracking-wider text-brand-primary uppercase">
-                    CRM-MG 97.775 • Clínica Geral e Gastroenterologia
+                    CRM-MG 97.775 • Clínica Geral
                   </span>
                 </div>
               </div>
@@ -412,7 +412,7 @@ export default function ClinicaGeralContent() {
                   Dra. Danielle Costa
                 </h3>
                 <span className="font-body text-sm font-medium tracking-wide text-brand-primary sm:text-base">
-                  CRM-MG 97.775 — Clínica Geral e Gastroenterologia
+                  CRM-MG 97.775 — Clínica Geral
                 </span>
               </div>
 

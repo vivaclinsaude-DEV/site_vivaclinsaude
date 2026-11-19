@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { SPECIALTY_PAGES } from "@/lib/site";
 
 const NAV_LINKS = [
   { label: "Início", href: "/" },
@@ -47,7 +48,7 @@ const SOCIAL_LINKS = [
 export default function Footer() {
   return (
     <footer id="footer" className="scroll-mt-28 bg-brand-dark px-6 py-16 sm:px-10 lg:px-20">
-      <div className="mx-auto grid max-w-[1536px] grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-[1536px] grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col items-start gap-4 lg:col-span-2">
           <Image
             src="/images/logo_vivaclin_white.svg"
@@ -86,6 +87,21 @@ export default function Footer() {
               className="font-body text-sm text-white/70 transition-colors hover:text-white"
             >
               {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h3 className="font-body text-sm font-semibold text-white">
+            Áreas de Atuação
+          </h3>
+          {SPECIALTY_PAGES.map((page) => (
+            <a
+              key={page.path}
+              href={page.path}
+              className="font-body text-sm text-white/70 transition-colors hover:text-white"
+            >
+              {page.label}
             </a>
           ))}
         </div>
