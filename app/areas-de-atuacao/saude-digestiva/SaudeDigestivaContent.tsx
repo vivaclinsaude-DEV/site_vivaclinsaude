@@ -23,6 +23,7 @@ import {
   Clock,
   Home,
   Smartphone,
+  ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -38,6 +39,35 @@ const CHRONIC_SYMPTOMS = [
   { icon: RotateCcw, title: "Refluxo e sensação de estômago cheio" },
   { icon: Pill, title: "Gastrite e má digestão" },
   { icon: Activity, title: "Intestino preso ou alterado" },
+];
+
+const FAQ_ITEMS = [
+  {
+    question: "Tem gastro em Contagem?",
+    answer:
+      "Sim. A VivaClin Saúde oferece atendimento em gastroenterologia com a Dra. Danielle Costa, presencial no bairro Nacional, em Contagem, ou online, de onde você estiver.",
+  },
+  {
+    question: "Onde encontro gastro no bairro Nacional?",
+    answer:
+      "A VivaClin fica na Rua Sete de Setembro, 863, bairro Nacional, Contagem - MG. O atendimento é de segunda a sexta, com hora marcada.",
+  },
+  {
+    question:
+      "Procuro um gastroenterologista em Contagem. A Dra. Danielle é especialista?",
+    answer:
+      "A Dra. Danielle Costa é médica (CRM-MG 97.775) e não possui título de especialista. Ela atua no atendimento em gastroenterologia e cursa pós-graduação em Gastroenterologia. Na consulta, avalia seu caso com atenção e orienta os próximos passos do cuidado.",
+  },
+  {
+    question: "Que problemas digestivos posso levar para a consulta?",
+    answer:
+      "Azia, refluxo, gastrite, má digestão, dor abdominal, diarreia, intestino preso ou alterado e outros desconfortos do estômago e do intestino.",
+  },
+  {
+    question: "A consulta é particular? Posso fazer online?",
+    answer:
+      "O atendimento é particular, sem convênio, com hora marcada, presencial ou por videochamada. Quando a agenda permite, a consulta pode acontecer no mesmo dia.",
+  },
 ];
 
 const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/cRrJeuxN6TSghugS8";
@@ -154,9 +184,10 @@ export default function SaudeDigestivaContent() {
 
               <p className="max-w-2xl font-body text-base leading-relaxed text-text-body sm:text-lg">
                 Desconfortos no estômago, alterações intestinais ou dúvidas
-                sobre exames do fígado? Conte com uma avaliação médica
-                individualizada para entender seu caso e orientar os próximos
-                passos do seu cuidado.
+                sobre exames do fígado? Se você procura gastro em Contagem,
+                conte com uma avaliação médica individualizada, no bairro
+                Nacional, para entender seu caso e orientar os próximos passos
+                do seu cuidado.
               </p>
 
               <div className="mt-2 flex w-full flex-col items-stretch gap-4 sm:mt-4 sm:w-auto sm:flex-row sm:items-center">
@@ -203,7 +234,7 @@ export default function SaudeDigestivaContent() {
               <div className="group relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl lg:max-w-none">
                 <Image
                   src="/images/about-us-danielle-branco.jpeg"
-                  alt="Dra. Danielle Costa — atendimento em gastroenterologia"
+                  alt="Dra. Danielle Costa, atendimento em gastroenterologia"
                   fill
                   quality={100}
                   sizes="(min-width: 1024px) 40vw, 100vw"
@@ -249,7 +280,7 @@ export default function SaudeDigestivaContent() {
                   <Zap className="h-3.5 w-3.5" />
                 </span>
                 <span className="font-body text-xs font-semibold tracking-wider text-brand-primary uppercase">
-                  Agudo — precisa de atendimento agora
+                  Agudo: precisa de atendimento agora
                 </span>
               </div>
               <ul className="flex flex-col gap-3">
@@ -273,7 +304,7 @@ export default function SaudeDigestivaContent() {
                   <Clock className="h-3.5 w-3.5" />
                 </span>
                 <span className="font-body text-xs font-semibold tracking-wider text-brand-primary uppercase">
-                  Crônico — o que volta sempre
+                  Crônico: o que volta sempre
                 </span>
               </div>
               <ul className="flex flex-col gap-3">
@@ -322,7 +353,7 @@ export default function SaudeDigestivaContent() {
             <p>
               A consulta começa com uma conversa detalhada sobre o que você
               sente, há quanto tempo e o que costuma piorar ou aliviar. A Dra.
-              Danielle reserva tempo real para entender seu caso — seja um
+              Danielle reserva tempo real para entender seu caso, seja um
               quadro agudo, seja um problema que já se arrasta e precisa ser{" "}
               <strong className="text-brand-dark">investigado a fundo</strong>.
             </p>
@@ -401,7 +432,7 @@ export default function SaudeDigestivaContent() {
                   Dra. Danielle Costa
                 </h3>
                 <span className="font-body text-sm font-medium tracking-wide text-brand-primary sm:text-base">
-                  CRM-MG 97.775 — Médica não especialista
+                  CRM-MG 97.775 • Médica não especialista
                 </span>
               </div>
 
@@ -416,7 +447,7 @@ export default function SaudeDigestivaContent() {
 
               <div className="mt-2 w-full rounded-xl border border-brand-soft/20 bg-brand-primary/5 p-5 font-body text-sm leading-relaxed text-brand-dark">
                 <strong>Atendimento em gastroenterologia na VivaClin
-                Saúde</strong> — cuidado próximo para a sua saúde digestiva.
+                Saúde.</strong> Cuidado próximo para a sua saúde digestiva.
               </div>
             </div>
           </div>
@@ -447,8 +478,9 @@ export default function SaudeDigestivaContent() {
               </h2>
 
               <p className="font-body text-base leading-relaxed text-text-body sm:text-lg">
-                Atendimento presencial no bairro Nacional, com fácil acesso
-                para toda a região de Contagem e cidades vizinhas. Prefere ser
+                Procurando gastro no bairro Nacional? O consultório fica aqui,
+                com fácil acesso para toda a região de Contagem e cidades
+                vizinhas. Prefere ser
                 atendido de casa? A consulta online é uma opção prática para
                 avaliar seu caso e iniciar o tratamento sem sair de onde está.
               </p>
@@ -664,6 +696,48 @@ export default function SaudeDigestivaContent() {
         </div>
       </section>
 
+      {/* SEÇÃO 6B — DÚVIDAS FREQUENTES */}
+      <section
+        id="duvidas"
+        className="bg-white px-6 py-20 sm:px-10 sm:py-24 lg:px-20"
+      >
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-10 flex flex-col items-center gap-4 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-soft bg-white/70 px-4 py-2 font-body text-sm text-brand-dark">
+              <MessageCircle className="h-4 w-4 shrink-0 fill-brand-primary/25 text-brand-primary" />
+              Dúvidas frequentes
+            </span>
+            <h2 className="text-3xl leading-tight text-brand-dark sm:text-4xl lg:text-5xl">
+              <span className="font-body font-bold">Ficou com alguma</span>
+              <br />
+              <span className="font-heading italic text-brand-primary">
+                dúvida?
+              </span>
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {FAQ_ITEMS.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="group rounded-2xl border border-brand-soft/15 bg-bg-neutral"
+              >
+                <summary className="flex cursor-pointer list-none items-center gap-3 p-5 font-body text-base font-semibold text-brand-dark sm:p-6 [&::-webkit-details-marker]:hidden">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
+                    <MessageCircle className="h-4 w-4" />
+                  </span>
+                  <span className="flex-1">{question}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-brand-primary transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="px-5 pb-5 pl-[4.25rem] font-body text-base leading-relaxed text-text-body sm:px-6 sm:pb-6 sm:pl-[4.75rem]">
+                  {answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SEÇÃO 7 — CTA FINAL */}
       <section
         id="cta-final"
@@ -685,7 +759,7 @@ export default function SaudeDigestivaContent() {
 
           <p className="max-w-2xl font-body text-base leading-relaxed text-white/90 sm:text-lg">
             Atendimento particular em gastroenterologia, presencial ou online,
-            com hora marcada. Ligue ou mande mensagem — o que for mais
+            com hora marcada. Ligue ou mande mensagem, o que for mais
             fácil pra você.
           </p>
 
@@ -718,7 +792,7 @@ export default function SaudeDigestivaContent() {
           </div>
 
           <p className="mt-8 max-w-md border-t border-white/10 pt-6 font-body text-xs leading-normal text-white/60">
-            VivaClin Saúde — Rua Sete de Setembro, 863, Nacional, Contagem-MG
+            VivaClin Saúde • Rua Sete de Setembro, 863, Nacional, Contagem-MG
           </p>
         </div>
       </section>
