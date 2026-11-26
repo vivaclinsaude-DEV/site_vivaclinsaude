@@ -43,30 +43,34 @@ const CHRONIC_SYMPTOMS = [
 
 const FAQ_ITEMS = [
   {
-    question: "Tem gastro em Contagem?",
+    question: "Quando vale procurar um gastro?",
     answer:
-      "Sim. A VivaClin Saúde oferece atendimento em gastroenterologia com a Dra. Danielle Costa, presencial no bairro Nacional, em Contagem, ou online, de onde você estiver.",
+      "Quando o desconforto não passa ou volta com frequência: azia e queimação, refluxo, gastrite, má digestão, gases, dor abdominal, diarreia ou intestino preso. Se você procura gastro em Contagem, a VivaClin atende no bairro Nacional, com hora marcada, e também online. Sinais de alerta, como sangue nas fezes, vômitos que não param ou dor muito intensa, pedem atendimento de urgência.",
   },
   {
-    question: "Onde encontro gastro no bairro Nacional?",
+    question: "Como é a consulta de gastroenterologia na VivaClin?",
     answer:
-      "A VivaClin fica na Rua Sete de Setembro, 863, bairro Nacional, Contagem - MG. O atendimento é de segunda a sexta, com hora marcada.",
+      "A Dra. Danielle Costa começa com uma conversa detalhada sobre o que você sente, há quanto tempo e o que piora ou alivia. Com esse quadro em mãos, ela avalia o seu caso e orienta os próximos passos do cuidado. O atendimento é particular, com hora marcada e sem fila.",
   },
   {
-    question:
-      "Procuro um gastroenterologista em Contagem. A Dra. Danielle é especialista?",
+    question: "Onde fica o atendimento de gastroenterologia no Nacional?",
     answer:
-      "A Dra. Danielle Costa é médica (CRM-MG 97.775) e não possui título de especialista. Ela atua no atendimento em gastroenterologia e cursa pós-graduação em Gastroenterologia. Na consulta, avalia seu caso com atenção e orienta os próximos passos do cuidado.",
+      "O atendimento em gastroenterologia no Nacional acontece na Rua Sete de Setembro, 863, bairro Nacional, em Contagem, de segunda a sexta, com hora marcada. Quem busca gastro no Nacional ou nos bairros e cidades vizinhas chega com facilidade.",
   },
   {
-    question: "Que problemas digestivos posso levar para a consulta?",
+    question: "Por onde começar quando o problema é digestivo?",
     answer:
-      "Azia, refluxo, gastrite, má digestão, dor abdominal, diarreia, intestino preso ou alterado e outros desconfortos do estômago e do intestino.",
+      "Comece contando o seu caso. Se você procura um gastroenterologista em Contagem, na VivaClin a Dra. Danielle Costa (CRM-MG 97.775) faz o atendimento em gastroenterologia, entende o que está acontecendo e define com você o que vem a seguir, como exames ou acompanhamento, quando necessário.",
+  },
+  {
+    question: "O que levar para a consulta?",
+    answer:
+      "Exames anteriores, a lista dos remédios que você usa e anotações sobre os sintomas, como quando começaram e o que costuma provocá-los. Isso ajuda a Dra. Danielle a entender o seu caso desde a primeira conversa.",
   },
   {
     question: "A consulta é particular? Posso fazer online?",
     answer:
-      "O atendimento é particular, sem convênio, com hora marcada, presencial ou por videochamada. Quando a agenda permite, a consulta pode acontecer no mesmo dia.",
+      "O atendimento é particular, sem convênio, com hora marcada, presencial ou por videochamada de onde você estiver. Quando a agenda permite, a consulta pode acontecer no mesmo dia.",
   },
 ];
 

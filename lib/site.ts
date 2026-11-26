@@ -22,7 +22,7 @@ export const SITE_PAGES = [
   {
     path: "/areas-de-atuacao/saude-digestiva",
     label: "Saúde Digestiva",
-    lastModified: "2026-11-24",
+    lastModified: "2026-11-26",
     priority: 0.8,
   },
 ] as const;
