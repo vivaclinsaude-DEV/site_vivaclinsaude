@@ -14,8 +14,10 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Início", href: "/" },
+  { label: "Clínica", href: "/consultorio.html" },
+  { label: "Contato", href: "/#footer" },
   { label: "Especialidades", href: "/#areas-de-atuacao" },
+  { label: "Início", href: "/" },
   ...(LASER_DAY.enabled
     ? [
         {
@@ -25,9 +27,7 @@ const NAV_LINKS: NavLink[] = [
         },
       ]
     : []),
-  { label: "Sobre Nós", href: "/#sobre" },
-  { label: "Consultório", href: "/#consultorio" },
-  { label: "Contato", href: "/#footer" },
+  { label: "Nossa Equipe", href: "/#sobre" },
 ];
 
 function LaserDayNavLink({

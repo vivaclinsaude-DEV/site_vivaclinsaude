@@ -1,0 +1,24 @@
+{
+  "danielle": [
+    {
+      "curso": "Gastroenterologia pela Afya Educação Médica – Belo Horizonte, concluída em novembro de 2026, na modalidade presencial, com carga horária de 784 horas",
+      "area_no_cabecalho": "Gastroenterologia",
+      "situacao": "cadastrada"
+    }
+  ],
+  "juliana": [
+    {
+      "curso": "Dores e Inflamações",
+      "publicar_na_legenda": true,
+      "situacao": "concluida_cadastro_a_confirmar"
+    },
+    {
+      "curso": "Reumatologia",
+      "situacao": "em_andamento"
+    },
+    {
+      "curso": "Geriatria e Gerontologia",
+      "situacao": "em_andamento"
+    }
+  ]
+}
