@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 235">
+  <title>Vivaclin Saúde</title>
+  <g opacity=".13" fill="#ae5548">
+    <g fill="none" stroke="#ae5548" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 20c-10 1-13 10-8 20l13 22c7 13 20 15 29 2l16-25c5-9 1-18-10-19M161 57c4 13 11 19 21 20 0 11-10 15-14 25-3 8 2 15 10 16 10 1 16-7 19-17 4-12 10-14 18-14"/>
+      <circle cx="226" cy="98" r="13"/>
+      <circle cx="226" cy="98" r="4" fill="#ae5548" stroke="none"/>
+    </g>
+    <text x="180" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="57" textLength="306" lengthAdjust="spacingAndGlyphs"><tspan font-weight="700">VIVA</tspan><tspan font-weight="400">CLIN</tspan></text>
+    <text x="180" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" letter-spacing="15" dx="7">SAÚDE</text>
+  </g>
+</svg>

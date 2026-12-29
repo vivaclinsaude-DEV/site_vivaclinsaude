@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { bookingPatientConflict } from '../app/public-booking.ts';
+const a={date:'2026-12-24',time:'09:00',patient:'Paciente Fictício',patientId:'1',detail:'Clínico Geral • Médico A',status:'Agendada',consultationType:'Consulta'};
+const conflict=(b)=>Boolean(bookingPatientConflict({},a,[{...a,...b}]));
+test('same specialty on same day even with different doctor or time',()=>assert.equal(conflict({time:'15:00',detail:'Clínico Geral • Médico B'}),true));
+test('different specialty without overlap is permitted',()=>assert.equal(conflict({time:'15:00',detail:'Gastroenterologia • Médico B'}),false));
+test('different specialty with overlap is blocked',()=>assert.equal(conflict({time:'09:10',detail:'Gastroenterologia • Médico B'}),true));
+test('distinct patient IDs do not collide',()=>assert.equal(conflict({patientId:'2'}),false));
+test('absence releases the slot',()=>assert.equal(conflict({status:'Faltou'}),false));
+test('finalized visit remains counted',()=>assert.equal(conflict({status:'Finalizada'}),true));
+test('different date is allowed',()=>assert.equal(conflict({date:'2026-12-25'}),false));

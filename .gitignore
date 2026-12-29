@@ -17,9 +17,6 @@
 /.next/
 /out/
 
-# production
-/build
-
 # misc
 .DS_Store
 *.pem
@@ -32,14 +29,27 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
 # typescript
-*.tsbuildinfo
 next-env.d.ts
+*.tsbuildinfo
+/dist/
+/.wrangler/
+/.sites-runtime/
+/outputs/
+/work/
+/exports/
+/tmp/pdfs/
+/tmp/verify-backup-encryption.ts
 
-# material de origem já migrado para dentro do app (não faz parte do site Next.js)
-/landing-page-reumatologia---vivaclin/
-/landing-page-reumatologia---vivaclin.zip
+# Dados privados usados apenas em migrações locais
+/supabase/private/
+__pycache__/
+*.sqlite
+*.sqlite3
+*.db
+*dados*.sql

@@ -1,27 +1,20 @@
 import type { NextConfig } from "next";
-import institutionalPaths from "./institutional/paths.json";
 
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: "/", destination: "/index.html" }],
-      afterFiles: [...institutionalPaths, "/convenios.html"]
-        .filter((path) => path.endsWith(".html"))
-        .map((destination) => ({ source: destination.slice(0, -5), destination })),
-      fallback: [],
-    };
-  },
   async headers() {
-    if (process.env.VERCEL_ENV === "production" || process.env.VIVACLIN_INDEXACAO === "1") {
-      return [];
-    }
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
-  },
-  images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "attachment",
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    qualities: [100],
+    const securityHeaders = [
+      { key: "Content-Security-Policy", value: `default-src 'self'; base-uri 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com; form-action 'self'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' && process.env.VIVACLIN_HOMOLOGACAO_LOCAL === '1' ? " 'unsafe-eval'" : ''}; connect-src 'self'; upgrade-insecure-requests` },
+      { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+      { key: "Origin-Agent-Cluster", value: "?1" },
+    ];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }] },
+    ];
   },
 };
 

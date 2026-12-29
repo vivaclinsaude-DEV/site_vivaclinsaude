@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1785210799227,
+      "tag": "0000_sturdy_thunderball",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1785215000000,
+      "tag": "0001_auth_repair",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1785218600000,
+      "tag": "0002_recovery_and_persistence",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1785222200000,
+      "tag": "0003_first_access_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1785441600000,
+      "tag": "0004_complete_auth_bootstrap",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1786570271444,
+      "tag": "0005_jittery_jubilee",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1792718049641,
+      "tag": "0006_overjoyed_charles_xavier",
+      "breakpoints": true
+    }
+  ]
+}
